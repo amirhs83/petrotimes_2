@@ -13,7 +13,10 @@
 
    Everything else is measured from the reference raster:
      bar 62px h / 2px radius · title box 33px h / 2px radius · #BE2428 ·
-     rows alternate #FFFFFF / #EAEAEA · headline text #000 16px/1.7 ·
+     rows alternate #FFFFFF / #EAEAEA · headline text #000 16px/1.7
+     → later reduced by client request: font −3px (13px) and row-box
+     height −3px (vertical padding 3px → 1.5px); diamond top margin
+     re-centered for the smaller line (12px → 9px)
      diamond 7px rotated 45° · row gaps 6-7-8px.
 
    ISOLATION: every selector lives under .ln-latest-news — nothing
@@ -86,7 +89,9 @@
 .ln-latest-news .ln-row {
   display: flex;
   align-items: flex-start;
-  padding: 3px 6px 3px 8px;
+  /* client request: the NEWS-row boxes 3px smaller (height) — only the
+     news rows, not the bar/title box; vertical padding 3px → 1.5px */
+  padding: 1.5px 6px 1.5px 8px;
 }
 
 .ln-latest-news .ln-row:nth-child(odd) {
@@ -104,12 +109,14 @@
   color: #000000;
 }
 
-/* diamond — pure black (allowed change #3; reference #AD2222) */
+/* diamond — pure black (allowed change #3; reference #AD2222)
+   top margin kept centered against the first (smaller) text line:
+   12px − 3px = 9px, consistent with the row's 3px height reduction */
 .ln-latest-news .ln-diamond {
   flex-shrink: 0;
   width: 7px;
   height: 7px;
-  margin: 12px 0 0 7px;
+  margin: 9px 0 0 7px;
   background: #000000;
   border-radius: 1px;
   transform: rotate(45deg);
@@ -117,7 +124,8 @@
 
 .ln-latest-news .ln-row-text {
   font-family: var(--body-font);
-  font-size: 16px;
+  /* raster measured 16px — client requested −3px → 13px (news rows only) */
+  font-size: 13px;
   line-height: 1.7;
   color: #000000;
 }
