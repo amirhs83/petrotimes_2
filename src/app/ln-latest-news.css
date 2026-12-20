@@ -2,23 +2,24 @@
    Latest News — ln- scoped section (surgical copy of the legacy
    «مهمترین عناوین روز» raster, 393px reference, client-approved).
 
-   ONLY 3 intentional deviations from the reference raster:
+   Intentional deviations from the reference raster:
      1) title box text = "Latest News" (English, LTR span)
      2) header bar background = #000000   (reference was #26AAE6)
      3) row diamonds        = #000000   (reference was #AD2222)
+     4) the red «جدید» badges AND the quick tabs were REMOVED entirely
+        (client request) — the red title box is the bar's only child,
+        positioned EXACTLY in its center on both axes
 
    Everything else is measured from the reference raster:
-     bar 62px h / 2px radius · boxes 33px h / 2px radius · title box
-     #BE2428 · rows alternate #FFFFFF / #EAEAEA · headline text #000 16px/1.7
-     diamond 7px rotated 45° · gaps 5px (header) / 6-7-8px (rows).
-     (the red «جدید» badges of the early reference were removed entirely
-     per client request — no .ln-badge rule exists anymore)
+     bar 62px h / 2px radius · title box 33px h / 2px radius · #BE2428 ·
+     rows alternate #FFFFFF / #EAEAEA · headline text #000 16px/1.7 ·
+     diamond 7px rotated 45° · row gaps 6-7-8px.
 
    ISOLATION: every selector lives under .ln-latest-news — nothing
    outside this section can be affected, and (bar bg / diamonds aside)
    nothing inside is affected by ambient site CSS beyond the intended
    font stack (var(--body-font)) and justified text (body convention).
-   No new fonts, no new dependencies, no JS (tabs are inert links).
+   No new fonts, no new dependencies, ZERO JS (pure server component).
    ============================================================================ */
 
 .ln-latest-news {
@@ -29,14 +30,15 @@
   width: 100%;
 }
 
-/* ---- header bar — pure black (allowed change #2; reference #26AAE6) ---- */
+/* ---- header bar — pure black (allowed change #2; reference #26AAE6) ----
+   the red title box is the bar's ONLY child and sits EXACTLY in its
+   center (client request) on both axes: (62 − 33) / 2 = 14.5px top/bottom */
 .ln-latest-news .ln-head {
   display: flex;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 5px;
+  align-items: center;
+  justify-content: center;
   height: 62px;
-  padding: 19px 10px 10px 0;
+  padding: 0;
   background: #000000;
   border-radius: 2px;
 }
@@ -61,29 +63,6 @@
 .ln-latest-news .ln-title-text {
   direction: ltr;
   unicode-bidi: isolate;
-}
-
-/* ---- tabs — black boxes, Persian text unchanged, inert links ---- */
-.ln-latest-news .ln-tabs {
-  display: flex;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin: 0;
-  padding: 0;
-}
-
-.ln-latest-news .ln-tab {
-  height: 33px;
-  padding: 0 6px;
-  background: #000000;
-  border-radius: 2px;
-  color: #ffffff;
-  font-family: var(--body-font);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 33px;
-  white-space: nowrap;
 }
 
 /* ---- list — alternating rows, diamond bullets ---- */
@@ -131,16 +110,11 @@
   color: #000000;
 }
 
-/* ---- ≤350px: only the box paddings/gaps shrink so the 393px raster layout
-   still fits the site's narrower container without horizontal scroll
-   (brief §8 requires no overflow at 320px; geometry above 350 untouched) ---- */
+/* ---- ≤350px: only the title-box padding shrinks so the box still fits
+   the site's narrower container without horizontal scroll (brief §8
+   requires no overflow at 320px; geometry above 350 untouched) ---- */
 @media (max-width: 350px) {
-  .ln-latest-news .ln-head,
-  .ln-latest-news .ln-tabs {
-    gap: 4px;
-  }
-  .ln-latest-news .ln-title-box,
-  .ln-latest-news .ln-tab {
+  .ln-latest-news .ln-title-box {
     padding: 0 4px;
   }
 }
