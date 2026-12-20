@@ -34,7 +34,7 @@ import '@/app/ln-latest-news.css';
  * (rollback).
  */
 export function LatestNewsSection({ articles }: { articles: Article[] }) {
-  const rows = articles.slice(0, 12);
+  const rows = articles.slice(0, 17);
   if (rows.length === 0) return null;
 
   return (
