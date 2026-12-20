@@ -7,8 +7,9 @@
      2) header bar background = #000000   (reference was #26AAE6)
      3) row diamonds        = #000000   (reference was #AD2222)
      4) the red «جدید» badges AND the quick tabs were REMOVED entirely
-        (client request) — the red title box is the bar's only child,
-        positioned EXACTLY in its center on both axes
+        (client request) — the red title box is the bar's only child and
+        hugs the RIGHT edge exactly like the reference (NOT centered:
+        client reverted that), same measured insets
 
    Everything else is measured from the reference raster:
      bar 62px h / 2px radius · title box 33px h / 2px radius · #BE2428 ·
@@ -30,15 +31,26 @@
   width: 100%;
 }
 
+/* the shared .pt-section centers its .pt-container via flex
+   (justify-content:center); THIS section deliberately has no .pt-section
+   wrapper, so the same centering is reproduced here with auto inline
+   margins — identical left/right container insets as every other section
+   at ≥768 (a no-op on phones where the container is max-width:none) */
+.ln-latest-news .pt-container {
+  margin-inline: auto;
+}
+
 /* ---- header bar — pure black (allowed change #2; reference #26AAE6) ----
-   the red title box is the bar's ONLY child and sits EXACTLY in its
-   center (client request) on both axes: (62 − 33) / 2 = 14.5px top/bottom */
+   the red title box is the bar's ONLY child and hugs the bar's RIGHT edge
+   (RTL start) exactly as the reference raster: right inset 9-10px,
+   top pad 19px, bottom pad 9-10px (measured: TITLE right inset from
+   BAR right = 9px, top pad 19px, bottom pad 9px). NOT centered — the
+   client explicitly reverted the centering. */
 .ln-latest-news .ln-head {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start;
   height: 62px;
-  padding: 0;
+  padding: 19px 10px 10px 0;
   background: #000000;
   border-radius: 2px;
 }
@@ -116,5 +128,17 @@
 @media (max-width: 350px) {
   .ln-latest-news .ln-title-box {
     padding: 0 4px;
+  }
+}
+
+/* ---- phones (≤767): section insets EXACTLY like the 393px reference
+   raster — bar AND list rows both sit ~10px from the page edges
+   (measured: bar inset L 11 / R 9, rows L 10-11 / R 9 → nominal 10px).
+   The shared .pt-container padding on phones is 19.5px, so it is
+   narrowed to the reference value for THIS section only (scoped under
+   .ln-latest-news — every other section keeps its own padding). */
+@media (max-width: 767px) {
+  .ln-latest-news .pt-container {
+    padding-inline: 10px;
   }
 }

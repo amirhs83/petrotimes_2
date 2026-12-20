@@ -12,10 +12,15 @@ import '@/app/ln-latest-news.css';
  * the header bar background is pure #000000, and the row diamonds are pure
  * #000000. The client later requested further removals: the red «جدید»
  * badges AND the three quick tabs (قیمت چند؟ / فوتبال / خواندنی‌ها) are
- * GONE — the red title box is now the bar's ONLY element, positioned
- * EXACTLY in its center. Everything else — bar/box geometry, alternating
- * white/#EAEAEA rows, typography, spacing — reproduces the measured raster
- * (see ln-latest-news.css header comment).
+ * GONE — the red title box is now the bar's ONLY element, hugging its
+ * RIGHT edge (RTL start) with the exact measured reference insets
+ * (right 9-10px, top 19px, bottom 9-10px — NOT centered; the client
+ * explicitly reverted an earlier centering attempt). On phones (≤767)
+ * the section's page-edge insets are narrowed to the reference's ~10px
+ * (measured bar/rows inset L 10-11 / R 9) instead of the shared 19.5px
+ * container padding. Everything else — bar/box geometry, alternating
+ * white/#EAEAEA rows, typography, spacing — reproduces the measured
+ * raster (see ln-latest-news.css header comment).
  *
  * Data: fed from the SAME homepage content layer as the rest of the page
  * (hero group = the day's most important headlines); no hardcoded text and
