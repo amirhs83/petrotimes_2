@@ -1,4 +1,4 @@
-import { getHomepageData } from '@/lib/content';
+import { getHomepageData, type Article, type HomepageData } from '@/lib/content';
 import { getOptimizedImageProps, HERO_IMAGE_OPTS } from '@/lib/image-optimizer';
 import { absoluteUrl, siteName, siteNameEn, siteTagline } from '@/lib/site';
 import { homepageGraph } from '@/lib/seo/jsonld';
@@ -16,6 +16,7 @@ import { SocialWidget } from '@/components/petro/SocialWidget';
 import { NewsletterWidget } from '@/components/petro/NewsletterWidget';
 import { EnergySection } from '@/components/petro/EnergySection';
 import { AdvertiseRow, AdvertiseOne } from '@/components/petro/AdvertiseRow';
+import { LatestNewsSection } from '@/components/petro/LatestNewsSection';
 import { SiteFooter } from '@/components/petro/SiteFooter';
 
 // Dynamic SSR backed by a 30s in-memory cache + instant admin invalidation
@@ -28,6 +29,33 @@ export const dynamic = "force-dynamic";
  * header 63 → ticker 45 → TOP NEWS (content 788 / sidebar 356) → ENERGY →
  * ADVERTISE (-52px offset) → footer 502 → copyright 41.
  */
+/**
+ * LATEST NEWS pool — every Article-typed slot the homepage payload already
+ * carries, in editorial priority order, deduplicated by URL so a story that
+ * already runs in TOP NEWS / ENERGY / magazine never repeats inside Latest
+ * News. No new queries and no content-layer change: it reuses exactly what
+ * buildHomepageData() returned (client request: show MORE headlines here).
+ */
+function latestNewsPool(s: HomepageData["sections"]): Article[] {
+  const pool: Array<Article | undefined> = [
+    s.heroMain,
+    ...s.heroSecondary,
+    ...s.energySubs,
+    ...s.magazine.articles,
+    ...s.footer.latest,
+    ...s.offcanvas.whatsHot,
+    ...s.footer.popular,
+  ];
+  const seen = new Set<string>();
+  const out: Article[] = [];
+  for (const a of pool) {
+    if (!a?.url || seen.has(a.url)) continue;
+    seen.add(a.url);
+    out.push(a);
+  }
+  return out;
+}
+
 export default async function Home() {
   const data = await getHomepageData();
   const s = data.sections;
@@ -145,6 +173,12 @@ export default async function Home() {
 
         {/* ============================== ADVERTISE ===================================== */}
         <AdvertiseRow label={s.advertise.label} items={s.advertise.items} />
+
+        {/* ==================== LATEST NEWS (ln- scoped copy) =========================== */}
+        {/* LAST content section — immediately before the footer. Fed from the
+            deduplicated homepage article pool (no content-layer change). See
+            LatestNewsSection.tsx / ln-latest-news.css for the isolation spec. */}
+        <LatestNewsSection articles={latestNewsPool(s)} />
       </main>
 
       <SiteFooter footer={s.footer} />

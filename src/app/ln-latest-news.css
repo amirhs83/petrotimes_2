@@ -1,0 +1,146 @@
+/* ============================================================================
+   Latest News — ln- scoped section (surgical copy of the legacy
+   «مهمترین عناوین روز» raster, 393px reference, client-approved).
+
+   ONLY 3 intentional deviations from the reference raster:
+     1) title box text = "Latest News" (English, LTR span)
+     2) header bar background = #000000   (reference was #26AAE6)
+     3) row diamonds        = #000000   (reference was #AD2222)
+
+   Everything else is measured from the reference raster:
+     bar 62px h / 2px radius · boxes 33px h / 2px radius · title box
+     #BE2428 · rows alternate #FFFFFF / #EAEAEA · headline text #000 16px/1.7
+     diamond 7px rotated 45° · gaps 5px (header) / 6-7-8px (rows).
+     (the red «جدید» badges of the early reference were removed entirely
+     per client request — no .ln-badge rule exists anymore)
+
+   ISOLATION: every selector lives under .ln-latest-news — nothing
+   outside this section can be affected, and (bar bg / diamonds aside)
+   nothing inside is affected by ambient site CSS beyond the intended
+   font stack (var(--body-font)) and justified text (body convention).
+   No new fonts, no new dependencies, no JS (tabs are inert links).
+   ============================================================================ */
+
+.ln-latest-news {
+  margin: 10px 0 12px;
+}
+
+.ln-latest-news .ln-inner {
+  width: 100%;
+}
+
+/* ---- header bar — pure black (allowed change #2; reference #26AAE6) ---- */
+.ln-latest-news .ln-head {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 5px;
+  height: 62px;
+  padding: 19px 10px 10px 0;
+  background: #000000;
+  border-radius: 2px;
+}
+
+/* ---- title box — reference geometry/colors; text becomes "Latest News" ----
+   raster: box 113px for 102px of text → 5.5px side padding */
+.ln-latest-news .ln-title-box {
+  height: 33px;
+  margin: 0;
+  padding: 0 6px;
+  background: #BE2428;
+  border-radius: 2px;
+  color: #ffffff;
+  font-family: var(--body-font);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 33px;
+  white-space: nowrap;
+}
+
+/* English title inside RTL page — isolated LTR run (brief §6) */
+.ln-latest-news .ln-title-text {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* ---- tabs — black boxes, Persian text unchanged, inert links ---- */
+.ln-latest-news .ln-tabs {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+}
+
+.ln-latest-news .ln-tab {
+  height: 33px;
+  padding: 0 6px;
+  background: #000000;
+  border-radius: 2px;
+  color: #ffffff;
+  font-family: var(--body-font);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 33px;
+  white-space: nowrap;
+}
+
+/* ---- list — alternating rows, diamond bullets ---- */
+.ln-latest-news .ln-list {
+  margin: 2px 0 0;
+  padding: 0;
+}
+
+.ln-latest-news .ln-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 3px 6px 3px 8px;
+}
+
+.ln-latest-news .ln-row:nth-child(odd) {
+  background: #FFFFFF;
+}
+
+.ln-latest-news .ln-row:nth-child(even) {
+  background: #EAEAEA;
+}
+
+.ln-latest-news .ln-row-link {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  color: #000000;
+}
+
+/* diamond — pure black (allowed change #3; reference #AD2222) */
+.ln-latest-news .ln-diamond {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  margin: 12px 0 0 7px;
+  background: #000000;
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+
+.ln-latest-news .ln-row-text {
+  font-family: var(--body-font);
+  font-size: 16px;
+  line-height: 1.7;
+  color: #000000;
+}
+
+/* ---- ≤350px: only the box paddings/gaps shrink so the 393px raster layout
+   still fits the site's narrower container without horizontal scroll
+   (brief §8 requires no overflow at 320px; geometry above 350 untouched) ---- */
+@media (max-width: 350px) {
+  .ln-latest-news .ln-head,
+  .ln-latest-news .ln-tabs {
+    gap: 4px;
+  }
+  .ln-latest-news .ln-title-box,
+  .ln-latest-news .ln-tab {
+    padding: 0 4px;
+  }
+}
